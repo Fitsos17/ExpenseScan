@@ -2,15 +2,24 @@
 
 ## Table of Contents
 
-- [What is ExpenseScan](#what-is-expensescan)
-- [What this app does](#what-this-app-does)
-- [Tech stack](#tech-stack)
-- [Repository structure](#repository-structure)
-- [Environment variables](#environment-variables)
-- [Setup and run locally](#setup-and-run-locally)
-- [AWS deployment notes](#aws-deployment-notes)
-- [Screenshots](#screenshots)
-- [Troubleshooting](#troubleshooting)
+- [ExpenseScan](#expensescan)
+  - [Table of Contents](#table-of-contents)
+  - [What is ExpenseScan](#what-is-expensescan)
+  - [What this app does](#what-this-app-does)
+  - [Tech stack](#tech-stack)
+  - [Repository structure](#repository-structure)
+  - [Environment variables](#environment-variables)
+    - [`server/.env`](#serverenv)
+    - [`frontend/.env`](#frontendenv)
+  - [Setup and run locally](#setup-and-run-locally)
+    - [Prerequisites](#prerequisites)
+  - [AWS deployment notes](#aws-deployment-notes)
+    - [CDK setup and deploy](#cdk-setup-and-deploy)
+    - [Backend setup](#backend-setup)
+    - [Frontend setup](#frontend-setup)
+    - [Run locally](#run-locally)
+  - [Screenshots](#screenshots)
+  - [Troubleshooting](#troubleshooting)
 
 ## What is ExpenseScan
 
@@ -74,6 +83,45 @@ This project uses environment variables in the frontend and backend.
 - AWS CLI configured if you plan to deploy the CDK stack
 - Google Cloud / Gemini API access with a valid API key
 
+## AWS deployment notes
+
+The AWS CDK app in `aws-resources/` deploys:
+
+- A Cognito User Pool and app client
+- A DynamoDB table for receipts and profile data
+
+The CloudFormation export names provided by the stack are:
+
+- `userPoolIdOutput`
+- `userPoolClientIdOutput`
+- `expensesTableOutput`
+
+### CDK setup and deploy
+
+1. Make sure AWS CLI is configured with your target account and region.
+2. Install dependencies for the CDK project:
+
+```bash
+cd aws-resources
+npm install
+```
+
+3. Synthesize the CloudFormation template:
+
+```bash
+cd aws-resources
+cdk synth
+```
+
+4. Deploy the CDK stack:
+
+```bash
+cd aws-resources
+cdk deploy
+```
+
+5. After deployment, copy the CloudFormation export values for `userPoolIdOutput`, `userPoolClientIdOutput`, and `expensesTableOutput` into `server/.env`.
+
 ### Backend setup
 
 1. Open `server/.env.example` and copy it to `server/.env`.
@@ -106,7 +154,7 @@ Start the backend:
 
 ```bash
 cd server
-npm start
+npm run dev
 ```
 
 Start the frontend:
@@ -118,32 +166,17 @@ npm run dev
 
 Then open the frontend URL shown by Vite, typically `http://localhost:5173`.
 
-## AWS deployment notes
-
-The AWS CDK app in `aws-resources/` deploys:
-
-- A Cognito User Pool and app client
-- A DynamoDB table for receipts and profile data
-
-The CloudFormation export names provided by the stack are:
-
-- `userPoolIdOutput`
-- `userPoolClientIdOutput`
-- `expensesTableOutput`
-
-Use these values in `server/.env` after deployment.
-
 ## Screenshots
 
 ExpenseScan demo screenshots:
 
-- ![Sign In](pictures/signin-page.png)
-- ![Sign Up](pictures/signup-page.png)
-- ![Dashboard](pictures/dashboard.png)
-- ![All Receipts](pictures/all-receipts.png)
-- ![Single Receipt](pictures/single-receipt.png)
-- ![Upload Receipt](pictures/upload-receipt.png)
-- ![Verify Email](pictures/verify-email.png)
+![Dashboard](pictures/dashboard.png)
+![Single Receipt](pictures/single-receipt.png)
+![Sign In](pictures/signin-page.png)
+![Sign Up](pictures/signup-page.png)
+![Verify Email](pictures/verify-email.png)
+![All Receipts](pictures/all-receipts.png)
+![Upload Receipt](pictures/upload-receipt.png)
 
 ## Troubleshooting
 
