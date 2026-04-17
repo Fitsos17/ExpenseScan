@@ -1,0 +1,89 @@
+/* Alerts */
+.alert-container {
+  position: fixed;
+  top: 1.2rem;
+  z-index: 1000;
+  left: 1;
+  width: 60%;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  color: white;
+}
+
+.alert-info {
+  background-color: rgba(33, 150, 243, 0.95);
+}
+
+.alert-success {
+  background-color: rgba(75, 181, 67, 0.95);
+}
+
+.alert-error {
+  background-color: rgba(244, 67, 54, 0.95);
+}
+
+.alert-icon {
+  margin-right: 0.5rem;
+}
+
+.alert-message {
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.alert-close {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  margin-left: 0.5rem;
+}
+
+.category-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+}
+
+.legend-name {
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+.legend-amount {
+  color: var(--secondary-color);
+}
+
+.category-bar {
+  display: flex;
+  width: 100%;
+  height: 1rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.bar-segment {
+  height: 100%;
+  transition: width 0.5s ease;
+}

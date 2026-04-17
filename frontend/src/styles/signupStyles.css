@@ -1,0 +1,33 @@
+.auth-footer {
+  margin-top: 4vh;
+  padding-top: 3vh;
+  border-top: 0.1rem solid var(--border-color);
+}
+
+.auth-footer p {
+  font-size: 0.95rem;
+}
+
+.signup-card {
+  max-width: 45%;
+}
+
+/* Fluid responsive adjustments */
+@media (max-width: 30rem) {
+  .signup-card {
+    width: 95vw;
+    padding: 5vh 8%;
+    transform: translateY(0);
+  }
+}
+
+/* Enhanced touch targets for mobile users */
+@media (pointer: coarse) {
+  .signup-card .input-field {
+    padding: 2vh 1.25rem;
+  }
+
+  .signup-card .btn {
+    padding: 2.2vh 1.5rem;
+  }
+}

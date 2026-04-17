@@ -1,0 +1,274 @@
+.dashboard-main {
+  max-width: 90rem;
+  margin: 0 auto;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 6vh;
+}
+
+.dashboard-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5vh;
+}
+
+.btn-auto {
+  width: auto;
+  padding: 1.5vh 1.5rem;
+  text-decoration: none;
+}
+
+.logout-button {
+  background: none;
+  border: none;
+  color: var(--error-color);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 1vh 0.5rem;
+}
+
+/* Stats Logic */
+.stats-row {
+  display: flex;
+  gap: 2vw;
+  margin-bottom: 8vh;
+}
+
+.stat-card {
+  flex: 1;
+  padding: 3vh 2rem;
+  max-width: none; /* Override commonStyles max-width for stats */
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+  color: var(--secondary-color);
+  display: block;
+  margin-bottom: 1vh;
+}
+
+.stat-value {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--primary-color);
+}
+
+/* Receipt Grid List */
+.section-label {
+  font-size: 1.25rem;
+  margin-bottom: 3vh;
+  font-weight: 600;
+}
+
+.receipt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1.5rem;
+}
+
+.receipt-item {
+  background: var(--white);
+  padding: 3vh 1.5rem;
+  border-radius: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 0.1rem solid transparent;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  box-shadow: 0 0.5vh 1.5vh rgba(0, 0, 0, 0.02);
+}
+
+.receipt-item:hover {
+  transform: translateY(-0.5vh);
+  box-shadow: 0 1vh 2.5vh rgba(0, 0, 0, 0.08);
+  border-color: var(--primary-color);
+}
+
+.receipt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vh;
+}
+
+.store-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.receipt-date {
+  font-size: 0.85rem;
+  color: var(--secondary-color);
+}
+
+.receipt-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 48rem) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3vh;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .stats-row {
+    flex-direction: column;
+  }
+
+  .receipt-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.insights-row {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 2vw;
+  margin-bottom: 8vh;
+}
+
+.insights-card {
+  max-width: none;
+  padding: 3vh 2rem;
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+}
+
+.cat-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vh;
+}
+
+.cat-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.cat-name {
+  font-weight: 600;
+  color: #334155;
+}
+
+.cat-amount {
+  color: var(--secondary-color);
+  font-weight: 500;
+}
+
+.progress-track {
+  width: 100%;
+  height: 0.5rem;
+  background-color: var(--bg-color);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--primary-color);
+  border-radius: 1rem;
+  transition: width 1s ease-out; /* Animates the bar loading */
+}
+
+.ai-card {
+  max-width: none;
+  padding: 3vh 2rem;
+  background: linear-gradient(145deg, #ffffff 0%, #f0f7ff 100%);
+  border: 0.1rem solid #e0eefe;
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2vh;
+}
+
+.ai-icon {
+  font-size: 1.5rem;
+}
+
+.no-margin {
+  margin: 0;
+}
+
+.ai-content {
+  flex: 1;
+}
+
+.ai-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #334155;
+}
+
+.small-text {
+  font-size: 0.85rem;
+}
+
+.shimmer-text {
+  color: var(--secondary-color);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+.expand-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 4vh;
+}
+
+.expand-btn {
+  background-color: var(--bg-color);
+  color: var(--primary-color);
+  border: 0.1rem solid transparent;
+  padding: 1.5vh 2rem;
+  font-weight: 600;
+}
+
+.expand-btn:hover {
+  background-color: #f0f7ff;
+  border-color: #e0eefe;
+}
+
+/* Update Mobile Breakpoints */
+@media (max-width: 48rem) {
+  .insights-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,184 @@
+.upload-card {
+  width: 90vw;
+  max-width: 32rem;
+  padding: 5vh 6%;
+  box-shadow: 0 2vh 5vh rgba(0, 0, 0, 0.08);
+}
+
+.upload-header {
+  margin-bottom: 4vh;
+}
+
+.upload-title {
+  font-size: 2.25rem;
+  margin-bottom: 1vh;
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 3vh;
+}
+
+/* The Dropzone / Preview Area */
+.upload-zone {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 0.2rem dashed #d1d5db;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background-color: #f9fafb;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-zone:hover {
+  border-color: var(--primary-color);
+  background-color: #f0f7ff;
+}
+
+.upload-zone.has-preview {
+  border-style: solid;
+  border-color: var(--primary-color);
+}
+
+.file-input-hidden {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* Prompt State */
+.upload-prompt {
+  text-align: center;
+  pointer-events: none;
+}
+
+.upload-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5vh;
+}
+
+.prompt-text {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text-color);
+}
+
+.file-support {
+  font-size: 0.8rem;
+  color: var(--secondary-color);
+}
+
+/* Preview State */
+.preview-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.image-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 110, 253, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.preview-container:hover .preview-overlay {
+  opacity: 1;
+}
+
+.preview-overlay span {
+  background: white;
+  padding: 1vh 1.2rem;
+  border-radius: 2rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary-color);
+  box-shadow: 0 0.5vh 1.5vh rgba(0, 0, 0, 0.1);
+}
+
+/* File Badge */
+.file-info-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: #f3f4f6;
+  padding: 1.2vh 1rem;
+  border-radius: 0.75rem;
+  border: 0.1rem solid #e5e7eb;
+}
+
+.file-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Footer Actions */
+.upload-footer {
+  display: flex;
+  gap: 1.5vw;
+}
+
+.btn-fluid {
+  flex: 1;
+  padding: 2vh 1rem;
+  font-size: 1rem;
+}
+
+/* Loading State Animation */
+.loading-flex {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.spinner {
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 0.2rem solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 40rem) {
+  .upload-card {
+    width: 95vw;
+    padding: 4vh 5%;
+  }
+
+  .upload-footer {
+    flex-direction: column-reverse;
+  }
+
+  .upload-title {
+    font-size: 1.75rem;
+  }
+}

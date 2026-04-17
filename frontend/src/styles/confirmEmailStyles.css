@@ -1,0 +1,43 @@
+.confirm-card {
+  /* Inherits from .card in commonStyles.css */
+  width: 90vw;
+  max-width: 28rem;
+}
+
+.confirm-title {
+  margin-bottom: 1vh;
+}
+
+.confirm-subtitle {
+  margin-bottom: 4vh;
+  line-height: 1.6;
+}
+
+.verification-input {
+  text-align: center;
+  letter-spacing: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 2vh 1rem;
+  /* Removes the letter spacing from the placeholder specifically */
+  text-transform: uppercase;
+}
+
+.verification-input::placeholder {
+  letter-spacing: normal;
+  font-weight: 400;
+  opacity: 0.5;
+}
+
+.error-return {
+  display: inline-block;
+  margin-top: 2vh;
+}
+
+/* Responsive adjustment for small phones */
+@media (max-width: 25rem) {
+  .verification-input {
+    letter-spacing: 0.25rem;
+    font-size: 1.25rem;
+  }
+}

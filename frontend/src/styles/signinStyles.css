@@ -1,0 +1,18 @@
+.auth-footer {
+  margin-top: 1.5rem;
+}
+
+.signin-card {
+  max-width: 45%;
+}
+
+.form-group:focus-within {
+  transition: opacity 0.2s;
+}
+
+/* Mobile specific padding adjustment */
+@media (max-width: 480px) {
+  .card {
+    padding: 1.5rem;
+  }
+}
